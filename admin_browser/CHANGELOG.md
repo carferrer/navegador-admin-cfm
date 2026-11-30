@@ -1,3 +1,16 @@
+# Versión 2026.11.04 (2026-11-30)
+
+## What's Changed
+* ⬆️ Update dependency renovate to v44.264.1 by @renovate[bot] in https://github.com/carferrer/navegador-admin-cfm/pull/4
+* ⬆️ Update module golang.org/x/sys to v0.50.0 by @renovate[bot] in https://github.com/carferrer/navegador-admin-cfm/pull/5
+* ⬆️ Update module golang.org/x/time to v0.16.0 by @renovate[bot] in https://github.com/carferrer/navegador-admin-cfm/pull/6
+* Actualizar nginx a 1.30.8 (CVE-2026-132779) by @carferrer in https://github.com/carferrer/navegador-admin-cfm/pull/8
+* ⬆️ Update dependency ws to v8.23.1 by @renovate[bot] in https://github.com/carferrer/navegador-admin-cfm/pull/9
+* ⬆️ Update jlesage/firefox Docker tag to v26.11.3 by @renovate[bot] in https://github.com/carferrer/navegador-admin-cfm/pull/10
+
+
+**Full Changelog**: https://github.com/carferrer/navegador-admin-cfm/compare/2026.11.03...2026.11.04
+
 # Versión 2026.11.03 (2026-11-21)
 
 - Añade ampliación local para pantallas táctiles con gestos de dos dedos y botones +, − y Ajustar a pantalla.
