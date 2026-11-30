@@ -15,7 +15,7 @@ concurrency:
 jobs:
   target:
     name: Fijar versión y commit
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       sha: ${{ steps.target.outputs.sha }}
@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version: '26'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - id: target
         shell: bash
@@ -46,7 +46,7 @@ jobs:
   publish:
     name: Generar y publicar release
     needs: [target, ci]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write
@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version: '26'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Preparar paquete y notas del changelog
         run: node scripts/release.mjs package
