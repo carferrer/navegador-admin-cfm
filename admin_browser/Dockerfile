@@ -6,7 +6,7 @@ WORKDIR /auth
 COPY build/webauth/ ./
 RUN go mod verify && CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o /out/webauth .
 
-FROM jlesage/firefox:v26.11.1@sha256:9b6f819004868a74a14fb1d82f4b2655a316cc99cf58c60bf41cbdb84bf8a08f AS nginx-build
+FROM jlesage/firefox:v26.11.3@sha256:c1f2a060722946329871aa2811bd0a56a97de3d5ea149089dd5a823f0800ce65 AS nginx-build
 USER 0:0
 RUN apk upgrade --no-cache && apk add --no-cache build-base linux-headers openssl-dev pcre2-dev libseccomp-dev
 COPY build/build-nginx.sh build/*.tar.gz /build/
@@ -15,7 +15,7 @@ COPY build/secure-launch.c /build/
 RUN cc -O2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fPIE -pie -Wl,-z,relro,-z,now \
        /build/secure-launch.c -lseccomp -o /out/secure-launch
 
-FROM jlesage/firefox:v26.11.1@sha256:9b6f819004868a74a14fb1d82f4b2655a316cc99cf58c60bf41cbdb84bf8a08f
+FROM jlesage/firefox:v26.11.3@sha256:c1f2a060722946329871aa2811bd0a56a97de3d5ea149089dd5a823f0800ce65
 
 USER 0:0
 RUN apk del firefox \
