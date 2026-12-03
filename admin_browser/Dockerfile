@@ -20,7 +20,7 @@ FROM jlesage/firefox:v26.11.3@sha256:c1f2a060722946329871aa2811bd0a56a97de3d5ea1
 USER 0:0
 RUN apk del firefox \
     && apk upgrade --no-cache \
-    && apk add --no-cache nodejs pcre2 libseccomp firefox-esr=153.7.0-r0 \
+    && apk add --no-cache nodejs pcre2 libseccomp firefox-esr=153.8.0-r0 \
        tigervnc openbox dbus xkbcomp xrdb yad \
     && for bin in Xvnc vncpasswd openbox obxprop dbus-daemon xkbcomp xrdb yad; do \
          test -x /usr/bin/$bin && ln -sf /usr/bin/$bin /opt/base/bin/$bin; done \
