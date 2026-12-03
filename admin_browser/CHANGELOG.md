@@ -1,3 +1,19 @@
+# Versión 2026.12.01 (2026-12-03)
+
+## Cambios
+
+- Actualizado Firefox ESR a 153.8.0-r0. Corrige el fallo de las nuevas construcciones causado por la retirada del paquete 153.7.0-r0 del repositorio de Alpine.
+- Actualizados Playwright y su imagen de pruebas a 1.65.2.
+- Actualizado el validador de Renovate a 45.14.1.
+- Actualizado Trivy a 0.77.0 para el análisis de fuentes e imagen.
+- Actualizados el entorno de CI a Node 26 y Ubuntu 26.04, y actions/setup-node a 7.2.0, conservando las referencias fijadas por hash.
+
+## Actualización
+
+Actualiza el complemento desde Home Assistant sin desinstalarlo. Se conservan las opciones y los marcadores configurados en el complemento. El perfil del navegador sigue siendo temporal por defecto.
+
+Renovate continúa proponiendo cambios sin fusionarlos automáticamente.
+
 # Versión 2026.11.04 (2026-11-30)
 
 ## What's Changed
