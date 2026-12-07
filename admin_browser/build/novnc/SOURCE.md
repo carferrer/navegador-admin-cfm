@@ -35,6 +35,10 @@ usar latest-frame-v4.15.1.patch en el paso 5 y omitir el paso 8.
 con fuentes diferentes exige revisión y no sobrescribe cambios silenciosamente.
 `SHA256SUMS` permite comprobar los archivos y parches de este directorio.
 Los archivos usan finales de línea LF.
+Los tres originales se han extraído también de la imagen fijada, sin ejecutar
+el contenedor: coinciden byte a byte con la reconstrucción en LF. Al reproducir
+en Windows, desactivar core.autocrlf durante git apply o normalizar a LF antes
+de calcular los hashes.
 
 Se mantienen los avisos originales, AUTHORS, LICENSE.txt, MPL-2.0 y la licencia
 MIT de jlesage. No se ha verificado una firma criptográfica independiente de
