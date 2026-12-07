@@ -1,4 +1,5 @@
 import {testMobileZoom} from './mobile-zoom.mjs';
+import {testNoVNCRecovery} from './novnc-recovery.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -200,6 +201,7 @@ try {
   await cf.waitForSelector('#noVNC_container canvas');
   await cf.evaluate(async()=>{const script=[...document.scripts].map(s=>s.textContent).find(t=>t.includes('import UI from'));window.testUI=(await import(script.match(/import UI from "([^"]+)"/)[1])).default;});
   await cf.waitForFunction(()=>window.testUI.rfb?._rfbConnectionState==='connected');
+  await testNoVNCRecovery(cf,pass);
   await cf.evaluate(()=>window.testUI.openControlbar());
   const clipboardApi=await cf.evaluate(async()=>{await navigator.clipboard.writeText('CFM automatic API');return await navigator.clipboard.readText();});
   assert.equal(clipboardApi,'CFM automatic API');pass('Clipboard API read/write permitted in same-origin iframe with explicit browser grant');

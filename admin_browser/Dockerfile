@@ -38,6 +38,8 @@ COPY --from=services-build /out/webservices /opt/base/bin/webservices
 COPY --from=services-build /out/webauth /opt/base/bin/webauth
 COPY --from=nginx-build /out/secure-launch /opt/cfm/secure-launch
 COPY rootfs/ /
+COPY build/novnc/ /opt/cfm/novnc-build/
+RUN node /opt/cfm/novnc-build/install.mjs
 COPY build/install-zoom.mjs /opt/cfm/install-zoom.mjs
 RUN node /opt/cfm/install-zoom.mjs
 RUN chmod 755 /opt/cfm/entrypoint.sh /etc/services.d/xvnc/params
