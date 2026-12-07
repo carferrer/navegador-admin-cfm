@@ -18,7 +18,8 @@ function d(...args){return execFileSync(docker,args,{encoding:'utf8',maxBuffer:5
 let success=false;
 try {
   console.log('Building add-on');
-  d('build',...(process.env.CFM_FRESH_BUILD==='1' ? ['--pull','--no-cache'] : []),'-t',image,path.join(root,'admin_browser'));
+  // Stream build diagnostics: buffering compiler output can hide the actual failure.
+  execFileSync(docker,['build','--progress=plain',...(process.env.CFM_FRESH_BUILD==='1' ? ['--pull','--no-cache'] : []),'-t',image,path.join(root,'admin_browser')],{stdio:'inherit'});
   d('network','create','--subnet','172.30.32.0/24',net);
   d('volume','create',volume);
   const hostSecurity=process.env.CFM_HA_SECCOMP==='1' ? ['--security-opt','seccomp=unconfined'] : [];

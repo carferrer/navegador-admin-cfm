@@ -1,0 +1,14 @@
+{
+  "core/rfb.js": {
+    "before": "72df0409d06939146b109a27295de46acfea431c79764343e9cc3408b78ff5d9",
+    "after": "786c822cc40620e428cbf4ec24fe2f9288e4548a4af533de9227c034a7ce7fda"
+  },
+  "core/display.js": {
+    "before": "d6409a8fa902d3705d9ffc91ccf2c8ccf551e8f42ea2e754846dad921e0a92d0",
+    "after": "5df49fa5a31fe84debaa99afea228a5d15433ac291f0f0634a366a45f7b4d4d3"
+  },
+  "core/decoders/h264.js": {
+    "before": "3aaaf90caa51c8fc4a7a1d9586ceb0ea46e1ad571c93aafc2b81e343328053f0",
+    "after": "eda428bf30e005e9be33f57dc8ac6ce37811ed77568aa5e7085e553333f44fb9"
+  }
+}
