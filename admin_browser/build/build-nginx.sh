@@ -2,12 +2,12 @@
 set -eu
 cd /build
 sha512sum -c <<'CHECKSUMS'
-d5650b0aeb8a9d2d1f5dc3e830a63c51c9777c4aabd22d447bb69fffb6d8cbe2cbbef5b9e4e6650d8ea91601dc394f117bbc05e9eb5f84863a1e9afbf17d4732  nginx-1.30.8.tar.gz
+f628b23c97bc1ded073721db7c9d544dfd76046cd732a4b33386e378c62bbe9cc4b658be8af5f791324605663c61698ca924d683dcd13cb93e52aa6cb694973f  nginx-1.30.9.tar.gz
 d923db9f2d09e814d683b9376d6a25e0cdf9c3234c3cfbe371df48b5aa4cd36a74677543453e1ee7a1c8d07c532a1cacf4638f44cad64d9a7d15a033912bcd20  websockify-nginx-module-0.0.3.tar.gz
 CHECKSUMS
-tar xzf nginx-1.30.8.tar.gz
+tar xzf nginx-1.30.9.tar.gz
 tar xzf websockify-nginx-module-0.0.3.tar.gz
-cd nginx-1.30.8
+cd nginx-1.30.9
 # Dynamic OpenSSL/PCRE libraries receive Alpine security updates. HTTP/2, HTTP/3
 # and mail are deliberately not built. Retain the existing noVNC WS bridge.
 ./configure --prefix=/var/lib/nginx --sbin-path=/opt/base/sbin/nginx \
